@@ -1,0 +1,886 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Editor con medidor — grabas, Claude edita el reel y el medidor determina si se aprueba o se rechaza</title>
+<meta name="description" content="Grabas el reel hablando a cámara. Claude Code lo edita en 6 etapas. En cada etapa se usan números para decidir si la edición se aprueba o se rechaza antes de que recibas el reel. Kit gratis.">
+<meta property="og:title" content="Editor con medidor: grabas y Claude edita el reel">
+<meta property="og:description" content="Cortes, ritmo, estilo visual, gráficos, sonido y revisión. Todo se mide antes de que recibas el reel. Gratis en inema.club.">
+<meta property="og:image" content="https://inematds.github.io/editor-de-reels/guia/assets/banner-es.jpg">
+<link rel="alternate" hreflang="pt-BR" href="https://inematds.github.io/editor-de-reels/guia/">
+<link rel="alternate" hreflang="en" href="https://inematds.github.io/editor-de-reels/guia/en/">
+<link rel="alternate" hreflang="es" href="https://inematds.github.io/editor-de-reels/guia/es/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0c0c10; --bg2:#14141b; --card:#16161e; --line:#272730; --dash:#4b4b5a;
+    --txt:#e9e9ee; --mut:#9a9aa6;
+    --fill:#FACC15; --tinta:#1a1206; --amb-t:#FACC15; --amb:#FACC15;
+    --link:#FACC15; --foco:#FACC15; --dica:#16161e; --dica-b:#FACC15;
+    --sky:#38bdf8; --pro:#cbd5e1; --azul:#3B9EFF;
+    --bad:#F0918A; --badbg:#2a1214; --ok:#7CE0C6;
+    color-scheme:dark;
+  }
+  body.light{
+    --bg:#f6f7f9; --bg2:#eceef2; --card:#ffffff; --line:#e1e3ea; --dash:#b4b7c4;
+    --txt:#1a1a22; --mut:#5b5b68;
+    --amb-t:#1a1a22; --amb:#a16207; --link:#854d0e; --foco:#1a1a22;
+    --dica:#FEF9C3; --dica-b:#EAB308;
+    --sky:#0369a1; --pro:#b45309; --azul:#0b63c4;
+    --bad:#A83426; --badbg:#fdecea; --ok:#0E6B55;
+    color-scheme:light;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+  body{margin:0;background:var(--bg);color:var(--txt);font:400 17px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  h1,h2,h3{font-family:Sora,system-ui,sans-serif;margin:0;line-height:1.12;letter-spacing:-.02em}
+  p{margin:0}
+  a{color:var(--link);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+  body.light a{text-decoration-color:#FACC15;text-decoration-thickness:3px}
+  :focus-visible{outline:2px solid var(--foco);outline-offset:3px;border-radius:4px}
+  svg{flex:none}
+  code,.mono{font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+  .col{max-width:760px}
+  .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+  /* barra do topo */
+  .topo{border-bottom:1px solid var(--line)}
+  .topo .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;min-height:48px}
+  .topo a{text-decoration:none;font:600 .875rem Sora,sans-serif}
+  .marca{display:inline-flex;align-items:center;gap:7px}
+  .marca .logo{color:var(--amb-t)}
+  .marca .inema{color:var(--sky)} .marca .pro{color:var(--pro)} .marca .sep{color:var(--mut);opacity:.6}
+  .menu{display:flex;gap:4px 18px;flex-wrap:wrap}
+  .menu a{color:var(--mut)} .menu a:hover{color:var(--txt)}
+  .lang{display:inline-flex;gap:2px}
+  .lang a{color:var(--mut);padding:.35em .55em;border-radius:6px}
+  .lang a.on{color:var(--txt);background:var(--bg2)}
+
+  /* TOPO */
+  .hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);grid-template-areas:"top f2" "bot f1";column-gap:44px;row-gap:26px;align-items:start;padding-top:40px;padding-bottom:56px}
+  .h-top{grid-area:top}.h-bot{grid-area:bot;align-self:start}
+  .marcao{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 14px;margin-bottom:16px}
+  .marcao .nm{font:800 clamp(2rem,4.4vw,2.9rem)/1 Sora,sans-serif;letter-spacing:-.01em;text-transform:uppercase;color:var(--azul)}
+  .marcao .esp{font:800 clamp(.95rem,1.7vw,1.15rem)/1.25 Sora,sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--amb-t)}
+  body.light .marcao .esp{background:linear-gradient(transparent 55%,#FACC15 55%);padding:0 .2em}
+  .manchete{display:block;font-size:clamp(1.7rem,3.6vw,2.5rem);font-weight:800;line-height:1.08;letter-spacing:-.03em}
+  .manchete .l{display:block;text-wrap:balance}
+  .manchete em{font-style:normal;color:var(--amb-t)}
+  body.light .manchete em{background:linear-gradient(transparent 62%,#FACC15 62%)}
+  .lead{font-size:clamp(1.05rem,1.45vw,1.18rem);line-height:1.55;margin-top:18px;max-width:34em}
+  .cta{display:flex;flex-wrap:wrap;gap:12px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:.55em;min-height:50px;padding:.7em 1.3em;border-radius:10px;border:1px solid var(--fill);background:var(--fill);color:var(--tinta);font:800 1rem Sora,sans-serif;text-decoration:none;cursor:pointer}
+  body.light a.btn{text-decoration:none}
+  .btn svg{width:18px;height:18px}
+  .btn.ghost{background:transparent;color:var(--txt);border-color:var(--line);font-weight:600}
+  .btn:hover{filter:brightness(1.07)} .btn.ghost:hover{border-color:var(--mut);filter:none}
+  .fatos{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:8px;font-size:.97rem}
+  .fatos li{display:flex;gap:10px;align-items:flex-start}
+  .fatos svg{width:18px;height:18px;margin-top:.22em}
+  .hero .f1,.hero .f2{margin:0;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 20px 60px rgba(0,0,0,.35);align-self:start}
+  .hero .f2{grid-area:f2}.hero .f1{grid-area:f1}
+  .hero .f1 img,.hero .f2 img{display:block;width:100%;height:auto}
+  .hero .f1 img{aspect-ratio:16/9;object-fit:cover}
+
+  /* seções */
+  section{padding:68px 0;border-top:1px solid var(--line)}
+  h2{font-size:clamp(1.6rem,3.5vw,2.3rem);font-weight:800;text-wrap:balance}
+  .sub{color:var(--mut);margin-top:12px;max-width:40em}
+  .kicker{font:800 clamp(1.35rem,2.6vw,1.75rem)/1.1 Sora,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--amb-t);margin-bottom:14px;padding-bottom:12px;border-bottom:3px solid var(--fill);display:inline-block}
+  .frase{font-size:clamp(1.1rem,1.6vw,1.25rem);line-height:1.6}
+  .tres-j{margin:16px 0;padding-left:1.2em;display:grid;gap:8px;font-size:1.05rem}
+  .tres-j b{color:var(--amb-t)}
+  .mut{color:var(--mut);font-size:.97rem}
+  .analogia{margin-top:22px;background:var(--dica);border:1px solid var(--line);border-left:4px solid var(--dica-b);border-radius:10px;padding:14px 18px;max-width:52em}
+  .analogia b{font-family:Sora,sans-serif;font-weight:600}
+  .largo{margin:28px 0 0;border-radius:16px;overflow:hidden;border:1px solid var(--line)}
+  .largo img{display:block;width:100%;height:auto}
+  .largo.topo-sec{margin:0}
+  .risco{border:0;border-top:1px solid var(--line);margin:44px 0 40px}
+
+  /* o que é: as duas letras */
+  .gemeas{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px;max-width:640px}
+  .gemea{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;text-align:center}
+  .gemea.f{border-color:var(--bad);background:var(--badbg)}
+  .gemea .letra{font:700 4.2rem/1.1 "JetBrains Mono",monospace}
+  .gemea .cod{font:700 1rem "JetBrains Mono",monospace;margin-top:6px}
+  .gemea .rot{font:600 .78rem Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin-top:6px}
+  .gemea.f .rot{color:var(--bad)}
+  .exemplo{display:inline-block;font:700 .72rem Sora,sans-serif;letter-spacing:.1em;text-transform:uppercase;background:var(--fill);color:var(--tinta);border-radius:999px;padding:.25em .7em;margin-left:.4em;vertical-align:middle}
+
+  /* públicos */
+  .publicos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
+  .pub{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+  .quem-img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;display:block}
+  .pub h3{font-size:1.15rem;font-weight:800;margin:16px 18px 8px}
+  .pub p{margin:0 18px;color:var(--mut);font-size:.97rem}
+  .pub .usa{margin:auto 18px 18px;padding-top:12px;color:var(--txt);font-size:.9rem}
+  .pub .usa b{color:var(--amb-t)}
+
+  /* passos */
+  .passos{margin-top:34px;display:grid;gap:16px;max-width:860px}
+  .passo{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px}
+  .passo header{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+  .n{flex:none;width:46px;height:46px;border-radius:12px;background:var(--fill);color:var(--tinta);font:800 1.4rem/46px Sora,sans-serif;text-align:center}
+  .passo h3{font-size:clamp(1.2rem,2.2vw,1.45rem);font-weight:800}
+  .quem{display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;align-items:start;padding:11px 0;border-top:1px solid var(--line)}
+  .tag{display:inline-block;justify-self:start;margin-top:.15em;font:600 .75rem/1 Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:.5em .65em;border-radius:6px;border:1px solid var(--dash);color:var(--txt);white-space:nowrap}
+  .tag.prog{background:var(--fill);border-color:var(--fill);color:var(--tinta)}
+  .tag.ia{background:var(--txt);border-color:var(--txt);color:var(--bg)}
+  .porque{border-top:1px solid var(--line);padding-top:12px;color:var(--mut);font-size:.97rem}
+  .porque span{font:600 .75rem Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--txt);margin-right:.6em}
+
+  /* as 3 respostas: faixa com animação à esquerda */
+  .jeitos-l{display:grid;gap:40px;margin-top:32px}
+  .jeito-l{display:grid;grid-template-columns:400px minmax(0,1fr);gap:32px;align-items:start;padding-bottom:40px;border-bottom:1px solid var(--line)}
+  .jl-txt{display:flex;flex-direction:column;gap:12px}
+  .jl-txt .num{font:600 .8rem Sora,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+  .jl-txt h3{font-size:1.5rem;font-weight:800}
+  .jl-txt .bom{font-weight:600}
+  .jl-txt .analogia{margin-top:4px}
+  .chips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+  .chips li{font:600 .78rem Inter,sans-serif;padding:.35em .6em;border-radius:6px;border:1px solid var(--dash)}
+  .scan{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:12px 14px 16px}
+  .scan .ctl{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px;font:600 .78rem Sora,sans-serif;color:var(--mut)}
+  .scan .ctl button{background:transparent;border:1px solid var(--line);color:var(--txt);border-radius:8px;padding:.25em .7em;font:600 .78rem Sora,sans-serif;cursor:pointer}
+  .scan .lbl{font:600 .72rem Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin:10px 0 6px}
+  .letras{display:flex;flex-wrap:wrap;gap:3px}
+  .lt{position:relative;display:flex;flex-direction:column;align-items:center;min-width:26px}
+  .lt .c{display:block;width:100%;text-align:center;font:700 1.35rem/1.6 "JetBrains Mono",monospace;border:1px solid var(--line);border-radius:6px;background:var(--card);transition:background .25s,border-color .25s,color .25s}
+  .lt .r{font:600 .62rem/1.2 Sora,sans-serif;color:var(--bad);margin-top:4px;min-height:1.6em;text-align:center;opacity:0;transition:opacity .25s;white-space:nowrap}
+  .lt.cur .c{border-color:var(--amb)}
+  .lt.ok .c{color:var(--txt)}
+  .lt.imp .c{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
+  .lt.imp .r{opacity:1}
+  .lt.esp .c{border-color:var(--amb);border-style:dashed}
+  .lt.esp .r{opacity:1;color:var(--mut)}
+  .verdade{font:700 1.05rem "JetBrains Mono",monospace;min-height:1.6em;overflow-wrap:anywhere;opacity:0;transition:opacity .3s}
+  .veredito{margin-top:12px;border-radius:10px;padding:10px 12px;font:700 .95rem Sora,sans-serif;opacity:0;transition:opacity .3s;border:1px solid var(--line)}
+  .veredito.s{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
+  .veredito.a{border-color:var(--amb);border-style:dashed}
+  .veredito.k{border-color:var(--ok);color:var(--ok)}
+  .scan.fim .verdade,.scan.fim .veredito{opacity:1}
+  .tabela-wrap{overflow-x:auto;margin-top:48px;border:1px solid var(--line);border-radius:14px}
+  .tabela{border-collapse:collapse;width:100%;min-width:620px;font-size:.95rem}
+  .tabela th,.tabela td{padding:12px 14px;border-top:1px solid var(--line);text-align:left;vertical-align:top}
+  .tabela thead th{border-top:none;font:800 .95rem Sora,sans-serif;background:var(--bg2)}
+  .tabela tbody th{font-weight:600;white-space:nowrap}
+
+  /* questões */
+  .questao{margin-top:36px;padding-top:28px;border-top:1px dashed var(--line)}
+  .questao:first-of-type{border-top:none;padding-top:0}
+  .q-tit{display:flex;align-items:center;gap:14px;font-size:clamp(1.3rem,2.6vw,1.7rem);font-weight:800}
+  .q-tit span{flex:none;width:42px;height:42px;border-radius:12px;background:var(--fill);color:var(--tinta);display:grid;place-items:center;font-size:1.2rem}
+  .duas{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px}
+  .bloco{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px;min-width:0}
+  .bloco h3{font-size:1.15rem;font-weight:800;margin-bottom:8px}
+  .bloco p + p{margin-top:12px}
+  .medido{border-left:3px solid var(--fill);padding-left:12px;font-weight:500}
+  .msgs{display:grid;gap:10px;margin-top:6px}
+  .msg{background:#1f2c33;color:#e9edef;border-radius:14px 14px 14px 4px;padding:12px 14px;font-size:.97rem;max-width:30em}
+  .msg u{color:#53bdeb;text-decoration:underline}
+  .lista{list-style:none;margin:0;padding:0}
+  .lista li{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line)}
+  .lista li:first-child{border-top:none}
+  .lista svg{width:18px;height:18px;margin-top:.28em;color:var(--mut)}
+  .lista.sim svg{color:var(--txt)}
+  .lista strong{font-weight:600;display:block}
+  .lista span{color:var(--mut);font-size:.97rem}
+
+  /* começar */
+  .tres{list-style:none;counter-reset:c;margin:28px 0 0;padding:0;display:grid;gap:12px}
+  .tres li{counter-increment:c;display:grid;grid-template-columns:34px minmax(0,1fr);gap:14px;align-items:start}
+  .tres li::before{content:counter(c);width:34px;height:34px;border-radius:10px;border:1px solid var(--dash);font:800 1rem/32px Sora,sans-serif;text-align:center}
+  .tres p{padding-top:.2em}
+  .pedido{margin-top:26px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card)}
+  .pedido-barra{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;padding:12px 14px 12px 18px;border-bottom:1px solid var(--line)}
+  .pedido-barra p{font-size:.95rem;color:var(--mut)}
+  .pedido-barra .btn{min-height:44px;padding:.5em 1.05em}
+  .pedido pre{margin:0;padding:18px;font:400 .9rem/1.65 ui-monospace,"SF Mono",Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--txt)}
+  .cartoes3{display:grid;grid-template-columns:1fr;gap:12px;margin-top:22px}
+  .cartoes3 h3{font-size:1.05rem;margin-bottom:6px}
+
+  /* vídeos */
+  .video16{margin-top:26px;position:relative;aspect-ratio:16/9;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#000;max-width:860px}
+  .video16 iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .videos{display:grid;grid-template-columns:repeat(2,minmax(0,260px));gap:16px;margin-top:26px}
+  .short{margin:0}
+  .short a{position:relative;display:block;aspect-ratio:9/16;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--bg2)}
+  .short img{width:100%;height:100%;object-fit:cover;display:block}
+  .short .play{position:absolute;inset:0;margin:auto;width:64px;height:64px;border-radius:50%;background:var(--fill);color:var(--tinta);display:grid;place-items:center;font-size:1.4rem}
+  .short figcaption{margin-top:10px;font:600 .95rem Sora,sans-serif}
+
+  /* medido */
+  .numeros{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:26px}
+  .numero{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:8px}
+  .numero b{font:800 2.1rem/1 Sora,sans-serif;color:var(--amb-t)}
+  .numero span{color:var(--mut);font-size:.93rem}
+
+  /* perguntas */
+  .faq{margin-top:26px;border-top:1px solid var(--line)}
+  .faq details{border-bottom:1px solid var(--line)}
+  .faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:17px 2px;font:600 1.05rem/1.35 Sora,sans-serif}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"+";flex:none;font:400 1.5rem/1 Inter,sans-serif;color:var(--mut)}
+  .faq details[open] summary::after{content:"\2212"}
+  .faq details p{padding:0 2px 18px;color:var(--mut);max-width:42em}
+
+  .fecho{text-align:center}
+  .fecho h2{max-width:20em;margin:0 auto}
+  .fecho p{margin:16px auto 0;max-width:30em;font-size:1.1rem}
+  .fecho .cta{justify-content:center;margin-top:22px}
+  .tresv{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 20px;margin-top:20px;font-size:.95rem}
+
+  footer{border-top:1px solid var(--line);padding:30px 0 44px;color:var(--mut);font-size:.9rem}
+  footer .wrap{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;justify-content:space-between}
+  footer nav{display:flex;flex-wrap:wrap;gap:6px 18px}
+  footer a{color:var(--mut)}
+  footer a.inema{color:var(--sky)}
+  .tema{background:transparent;border:1px solid var(--line);color:var(--mut);border-radius:10px;min-height:40px;padding:.4em .9em;font:600 .875rem Sora,sans-serif;cursor:pointer}
+
+  @media (max-width:900px){
+    .hero .wrap{grid-template-columns:1fr;grid-template-areas:"top" "bot" "f2" "f1";gap:28px;padding-top:34px;padding-bottom:48px}
+    .publicos{grid-template-columns:1fr}
+    .jeito-l{grid-template-columns:1fr}
+    .duas{grid-template-columns:1fr}
+    .numeros{grid-template-columns:1fr 1fr}
+    .menu{display:none}
+    section{padding:52px 0}
+  }
+  @media (max-width:480px){
+    .wrap{padding:0 16px}
+    .manchete{font-size:clamp(1.6rem,6.4vw,2.2rem)}
+    .cta .btn{flex:1 1 auto}
+    .passo,.bloco{padding:18px}
+    .quem{grid-template-columns:1fr;gap:7px}
+    .n{width:40px;height:40px;line-height:40px;font-size:1.2rem}
+    .videos{grid-template-columns:1fr 1fr;gap:12px}
+    .numeros{grid-template-columns:1fr}
+    .pedido-barra .btn{width:100%}
+    .gemea .letra{font-size:3.2rem}
+    .lt{min-width:22px}
+    .lt .c{font-size:1.1rem}
+  }
+  @media (max-width:640px){
+    .tabela-wrap{position:relative;background:linear-gradient(to left,rgba(250,204,21,.18),transparent 28px) right/28px 100% no-repeat}
+    .tabela-wrap::before{content:"\2194";position:sticky;left:0;display:block;text-align:right;padding:6px 10px 0;color:var(--amb-t);font:700 1rem Sora,sans-serif}
+  }
+
+  /* cenas (novo-guia.py): base comum; o desenho de cada cena vem do <style> do corpo */
+  .scan [data-at]{opacity:.16;transition:opacity .3s,transform .3s,background .3s,border-color .3s}
+  .scan [data-at].on{opacity:1}
+  .scan .ctl>span{min-width:0}.scan .ctl button{flex:none;min-height:32px}
+  .q-img{margin:0;border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+  .q-img img{display:block;width:100%;height:100%;object-fit:cover}
+  .cta .btn{text-align:center}.tresv span{color:var(--mut)}.fonte{font-size:.93rem}
+
+/* só as cenas deste guia */
+.scan .tl{position:relative;height:44px;background:var(--card);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.scan .tl i{position:absolute;top:8px;bottom:8px;display:block;border-radius:4px}
+.scan .eixo{display:flex;justify-content:space-between;gap:8px;font:600 .7rem Sora,sans-serif;color:var(--mut);margin:4px 0 6px}
+.scan .nota{display:flex;gap:8px;align-items:baseline;font-size:.88rem;line-height:1.4;margin-top:6px}
+.scan .nota>span:first-child{flex:none;font:700 .72rem Sora,sans-serif;letter-spacing:.06em;text-transform:uppercase}
+.scan .mau{color:var(--bad);font-weight:700}
+.scan .bem{color:var(--ok);font-weight:700}
+.scan .vd{margin-top:12px;border-radius:10px;padding:9px 12px;font:700 .9rem/1.35 Sora,sans-serif;border:1px solid var(--line)}
+.scan .vd.ruim{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
+.scan .vd.bom{border-color:var(--ok);color:var(--ok)}
+.scan .rx{top:0!important;bottom:0!important;border-radius:0!important;background:repeating-linear-gradient(135deg,var(--bad) 0 3px,transparent 3px 8px)}
+/* corte */
+.c-cena .ilha{background:repeating-linear-gradient(90deg,var(--fill) 0 2px,transparent 2px 5px)}
+.c-cena .pausa{background:var(--badbg);border:1px dashed var(--bad)}
+/* ritmo */
+.r-cena .g{background:var(--fill)}
+.r-cena .det{top:15px!important;bottom:15px!important;border:2px solid var(--fill)}
+.r-cena .met{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.r-cena .met span{font:600 .78rem Inter,sans-serif;padding:.3em .55em;border:1px solid var(--line);border-radius:6px;background:var(--card)}
+/* look */
+.l-cena .paleta{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.l-cena .paleta div{border:1px solid var(--line);border-radius:8px;padding:6px;font:600 .72rem Sora,sans-serif;color:var(--mut);text-align:center;background:var(--card)}
+.l-cena .paleta i{display:block;height:24px;border-radius:5px;margin-bottom:4px;border:1px solid var(--line)}
+.l-cena .l-lin{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:8px;align-items:center;padding:6px 0;border-top:1px solid var(--line);font-size:.86rem}
+.l-cena .sw{display:block;width:30px;height:22px;border-radius:5px}
+.l-cena .aa{font:600 .8rem Inter,sans-serif;text-align:center;color:var(--bad)}
+.l-cena .vd{margin-top:8px}
+/* gráficos */
+.g-cena .folha{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.g-cena .qd{position:relative;aspect-ratio:9/14;background:var(--card);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.g-cena .qd .t{position:absolute;left:5px;top:4px;font:600 .6rem Sora,sans-serif;color:var(--mut)}
+.g-cena .qd .rosto{position:absolute;left:24%;right:24%;top:18%;height:50%;border-radius:46% 46% 50% 50%;background:var(--dash)}
+.g-cena .qd .ombro{position:absolute;left:6%;right:6%;bottom:-12%;height:28%;border-radius:50% 50% 0 0;background:var(--dash)}
+.g-cena .qd .ch{position:absolute;left:50%;top:58%;transform:translateX(-50%);background:var(--fill);color:var(--tinta);font:800 .55rem Sora,sans-serif;padding:.3em .55em;border-radius:999px;white-space:nowrap}
+.g-cena .qd .alerta{position:absolute;inset:0;border:2px solid var(--bad);border-radius:8px}
+.g-cena .qd.cartao .ch{top:12%}
+.g-cena .qd.cartao .moldura{position:absolute;left:10%;right:10%;top:34%;bottom:5%;border:1px solid var(--ok);border-radius:8px}
+.g-cena .qd.cartao .rosto{left:30%;right:30%;top:42%;height:36%}
+/* som */
+.s-cena .med{position:relative;height:58px;margin:2px 0 14px}
+.s-cena .med .e{position:absolute;top:0;font:600 .65rem Sora,sans-serif;color:var(--mut)}
+.s-cena .med i{position:absolute;display:block}
+.s-cena .med .esc{left:0;right:0;top:20px;height:12px;border-radius:6px;background:var(--card);border:1px solid var(--line)}
+.s-cena .med .alvo{top:14px;height:24px;border:2px solid var(--ok);border-radius:6px}
+.s-cena .med .lim{top:12px;height:28px;border-left:2px dashed var(--mut)}
+.s-cena .med .ag{top:10px;width:3px;height:30px;margin-left:-1px;background:var(--bad)}
+.s-cena .med .ag.dep{background:var(--ok)}
+.s-cena .med .ag b{position:absolute;top:32px;left:50%;transform:translateX(-50%);font:700 .7rem Sora,sans-serif;white-space:nowrap;color:var(--bad)}
+.s-cena .med .ag.dep b{color:var(--ok)}
+/* revisão */
+.p-cena .pv{background:var(--dash)}
+.p-cena .pj{top:3px!important;bottom:3px!important;border:2px solid var(--bad);background:transparent}
+.p-cena .pn{background:var(--fill)}
+.p-cena .pf{width:1.6%;top:3px!important;bottom:3px!important;border-radius:0!important;background:var(--ok)}
+/* antes e depois */
+.demo{display:grid;grid-template-columns:repeat(2,minmax(0,300px));gap:20px;justify-content:center;margin-top:28px}
+.demo figure{margin:0}
+.demo video{display:block;width:100%;aspect-ratio:9/16;border-radius:14px;border:1px solid var(--line);background:#000}
+.demo figcaption{margin-top:10px;font:600 .9rem Sora,sans-serif;text-align:center;color:var(--mut)}
+.numeros .numero b{font-size:1.7rem}
+</style>
+</head>
+<body>
+<div class="topo"><div class="wrap">
+  <span class="marca">
+    <a class="logo" href="#top">🎬 Editor con medidor</a>
+    <span class="sep" aria-hidden="true">|</span>
+    <a class="inema" href="https://inema.club" target="_blank" rel="noopener">INEMA.CLUB</a>
+    <span class="sep" aria-hidden="true">-</span>
+    <a class="pro" href="https://inema.pro" target="_blank" rel="noopener">PRO</a>
+  </span>
+  <nav class="menu" aria-label="Secciones"><a href="#jeitos">6 medidores</a><a href="#demo">Antes y después</a><a href="#importantes">Preguntas</a><a href="#comecar">En la práctica</a><a href="#prova">Medido</a></nav>
+  <span class="lang" aria-label="Idioma"><a href="../">PT</a><a href="../en/">EN</a><a class="on" aria-current="true" href="./">ES</a></span>
+</div></div>
+
+<header class="hero" id="top"><div class="wrap">
+<div class="h-top">
+<h1>
+<span class="marcao"><span class="nm">Editor con medidor</span> <span class="esp">kit editor-de-reels</span></span><span class="vh">: </span>
+<span class="manchete"><span class="l">Grabas mientras hablas.</span> <span class="l">Claude edita el reel.</span> <span class="l"><em>El medidor da el veredicto.</em></span></span>
+</h1>
+<p class="lead">Grabas bien, pero editar te quita toda la noche. Aquí Claude Code se encarga de las 6 tareas de edición: cortes, ritmo, estilo visual, gráficos, sonido y revisión. Un medidor revisa con números el resultado de cada tarea. El proceso espera tu aprobación antes de seguir. Nada se publica automáticamente.</p>
+</div>
+<figure class="f2"><img alt="Banner de Editor con medidor: un celular con un reel en edición, una regla de metal y un medidor de volumen" height="788" src="../assets/banner-es.jpg" width="1400"/></figure>
+<div class="h-bot">
+<div class="cta">
+<a class="btn" href="#comecar">Copiar la instrucción y empezar</a>
+<a class="btn ghost" href="#demo">Ver el antes y el después</a>
+</div>
+<ul class="fatos">
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Gratis y en tu computadora. El único servicio de pago es el plan de Claude.</span></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Necesitas Claude Code (u otro agente que pueda ejecutar comandos) y una computadora.</span></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Medido en la demo: el video pasó de 32,3 s a 23,8 s tras quitar la frase repetida.</span></li>
+</ul>
+</div>
+<figure class="f1"><img alt="Cámara de video sobre un riel de estudio, junto a un monitor" height="733" src="../assets/hero.jpg" width="1100"/></figure>
+</div></header>
+
+<main>
+
+<section id="resumo"><div class="wrap"><div class="col">
+<p class="kicker">En una frase</p>
+<p class="frase"><strong>Quieres publicar reels bien editados sin aprender a editar y sin perder el control de lo que se publica.</strong> Este kit gratuito incluye tres cosas:</p>
+<ul class="tres-j">
+<li>el editor: una guía de trabajo para Claude Code (una «skill») que realiza las 6 tareas y espera tu aprobación en cada etapa;</li>
+<li>los 6 medidores: pequeños programas que evalúan cada tarea y responden APROBADO o REPROBADO, con el motivo;</li>
+<li>tus reglas: un archivo que el editor lee antes de cada video y que se actualiza cada vez que das un puntaje.</li>
+</ul>
+<p class="mut">El kit mide y corta. Claude anima los gráficos con HyperFrames. El editor nunca publica. El video final queda en tu carpeta.</p>
+<h2 style="margin-top:44px">¿Qué es un medidor?</h2>
+<p class="sub">Es un programa que revisa cada tarea con criterios definidos: silencios de más de 0,7 s, más de 6 gráficos por minuto, colores fuera de tu estilo visual o un volumen distinto al habitual en redes sociales. No juzga si algo se ve bien o mal. Te dice si pasó la revisión y por qué.</p>
+<p class="analogia"><b>Como en el día a día:</b> la balanza de la panadería. El panadero decide la receta. La balanza solo comprueba si el pan pesa los 500 g que indica la etiqueta.</p>
+</div></div></section>
+
+<section id="quem"><div class="wrap">
+<p class="kicker">Para quién</p>
+<h2>Es para ti si…</h2>
+<div class="publicos">
+<article class="pub"><img alt="Mujer pelirroja en casa hablando frente a un celular montado en un trípode" class="quem-img" height="507" loading="lazy" src="../assets/quem-criadora.jpg" width="760"/>
+<h3>Grabas reels con consejos</h3>
+<p>Tienes algo que contar y grabas bien. Pero quitar los errores y ajustar el ritmo y el sonido te lleva horas. Quieres grabar y recibir el corte listo para aprobarlo.</p>
+<p class="usa">Usas el corte, el ritmo y el sonido</p></article>
+<article class="pub"><img alt="Dueño de una cafetería detrás del mostrador, grabando con un celular en un soporte" class="quem-img" height="507" loading="lazy" src="../assets/quem-negocio.jpg" width="760"/>
+<h3>Grabas el anuncio de tu negocio</h3>
+<p>Una cafetería, una tienda o un consultorio. Te faltan tiempo y alguien que edite. Quieres que el video respete los colores y el tipo de letra de tu marca. El estilo visual descarta lo que no encaja.</p>
+<p class="usa">Usas el estilo visual y los gráficos</p></article>
+<article class="pub"><img alt="Profesor con lentes explicando frente a un celular montado en un trípode, con una pizarra blanca detrás" class="quem-img" height="507" loading="lazy" src="../assets/quem-professor.jpg" width="760"/>
+<h3>Grabas clases cortas</h3>
+<p>Explicas bien frente a la cámara. Quieres que el número y la lista aparezcan en pantalla sin taparte la cara ni recargar la imagen. El mapa de ritmo te dice dónde va cada gráfico y por qué.</p>
+<p class="usa">Usas el ritmo y la revisión</p></article>
+</div>
+</div></section>
+
+<section id="passos"><div class="wrap">
+<figure class="largo topo-sec"><img alt="Banner con las 6 tareas del editor: corte, ritmo, estilo visual, gráficos, sonido y revisión" height="788" loading="lazy" src="../assets/banner-grade-es.jpg" width="1400"/></figure>
+<hr class="risco"/>
+<p class="kicker">Cómo funciona</p>
+<h2>De la grabación al reel en 5 pasos</h2>
+<p class="sub">Grabas, dices sí o no y ves el resultado. Claude y el kit se encargan del resto, una tarea a la vez.</p>
+<div class="passos">
+<article class="passo">
+<header><span class="n">1</span><h3>Grabas el video original</h3></header>
+<div class="quem"><span class="tag">Tú</span><p>Pon el celular en vertical y habla a la cámara. ¿Te equivocaste? Haz 1 segundo de silencio y repite la frase completa.</p></div>
+<p class="porque"><span>Por qué</span> El corte detecta la frase repetida y se queda con la última versión. Puedes seguir grabando.</p>
+</article>
+<article class="passo">
+<header><span class="n">2</span><h3>Claude propone y el programa evalúa</h3></header>
+<div class="quem"><span class="tag ia">La IA</span><p>Claude lee tus reglas y revisa tu estilo visual. Transcribe lo que dices en tu computadora y propone qué quitar de la grabación, en qué frase poner un gráfico y qué efecto usar.</p></div>
+<div class="quem"><span class="tag prog">El programa</span><p>El programa mide el resultado de cada tarea y responde APROBADO o REPROBADO. Si algo falla, te indica qué fue.</p></div>
+<p class="porque"><span>Por qué</span> Si el resultado es REPROBADO, primero vuelve a Claude. Solo ves los resultados que ya cumplen los criterios de medición.</p>
+</article>
+<article class="passo">
+<header><span class="n">3</span><h3>Das el visto bueno en cada etapa</h3></header>
+<div class="quem"><span class="tag">Tú</span><p>El editor te muestra lo que hizo y las cifras. Puedes aprobarlo o decir qué cambiar.</p></div>
+<p class="porque"><span>Por qué</span> El editor espera tu aprobación para pasar a la siguiente tarea. El gancho y el mensaje siguen siendo tuyos.</p>
+</article>
+<article class="passo">
+<header><span class="n">4</span><h3>Claude anima los gráficos</h3></header>
+<div class="quem"><span class="tag ia">La IA</span><p>HyperFrames es un programa gratis que convierte páginas web en videos. Claude lo usa para animar un gráfico y mostrártelo antes de animar los demás.</p></div>
+<div class="quem"><span class="tag prog">El programa</span><p>El kit comprueba que cada gráfico siga tu estilo visual. También reúne capturas del video en una hoja para ver si algo te tapa la cara.</p></div>
+<p class="porque"><span>Por qué</span> El kit se encarga de medir. Claude diseña los gráficos y tú das el visto bueno.</p>
+</article>
+<article class="passo">
+<header><span class="n">5</span><h3>Ves el video y anotas tus comentarios</h3></header>
+<div class="quem"><span class="tag">Tú</span><p>Mira el video una vez en el celular con el sonido activado. Si algo no te gusta, dilo en una frase.</p></div>
+<div class="quem"><span class="tag ia">La IA</span><p>Corrige el video y reescribe la regla que causó el problema para que el próximo salga bien.</p></div>
+<p class="porque"><span>Por qué</span> El editor no puede escuchar el audio ni juzgar el resultado con tu criterio. Haces la última revisión de imagen y sonido. También te encargas de publicar.</p>
+</article>
+</div>
+</div></section>
+
+<section id="jeitos"><div class="wrap">
+<p class="kicker">Los 6 medidores</p>
+<h2>Seis tareas, seis medidores. Qué revisa cada uno</h2>
+<p class="sub">Cada animación usa las cifras de la demostración del 20 de diciembre de 2026: un fragmento de 32 segundos al que se le añadieron a propósito una frase repetida y una pausa, y que se editó desde la grabación original hasta el corte final.</p>
+<div class="jeitos-l">
+
+<article class="jeito-l">
+<div class="scan c-cena" data-cena="5"><div class="ctl"><span>La grabación original, tramo por tramo</span><button data-btn="" type="button">Pausar</button></div>
+<p class="lbl">Forma de onda de la grabación original · 32,3 s</p>
+<div class="tl">
+<i class="ilha" data-at="1" style="left:0;width:17.1%"></i>
+<i class="pausa" data-at="2" style="left:17.1%;width:15.2%"></i>
+<i class="ilha" data-at="1" style="left:32.3%;width:8%"></i>
+<i class="rx" data-at="3" style="left:32.3%;width:8%"></i>
+<i class="pausa" data-at="4" style="left:40.3%;width:3.2%"></i>
+<i class="ilha" data-at="1" style="left:43.5%;width:56.5%"></i>
+</div>
+<div class="eixo"><span>0 s</span><span>32,3 s</span></div>
+<p class="nota" data-at="1"><span class="bem">3</span> tramos de voz detectados en la forma de onda</p>
+<p class="nota" data-at="2"><span class="mau">Se elimina</span> la pausa de 5,0 s</p>
+<p class="nota" data-at="3"><span class="mau">Se elimina</span> “Hoy vas a aprender a pedir 10 veces más”. La frase se repite y se conserva la última toma.</p>
+<p class="nota" data-at="4"><span class="mau">Se elimina</span> la pausa de 1,2 s</p>
+<div class="vd bom" data-at="5">32,3 s → 23,8 s · grabación original RECHAZADA, corte APROBADO</div>
+</div>
+<div class="jl-txt">
+<p class="num">Medidor 1</p>
+<h3>Corte</h3>
+<p class="bom">Quita lo que sobra de la grabación original: silencios, frases repetidas e inicios en falso.</p>
+<p>Claude transcribe lo que dices en tu computadora con Whisper, un programa gratis que convierte la voz en texto. El kit detecta los tramos de voz en la forma de onda. Si repites una frase, conserva la última toma. Te muestra qué propone quitar y por qué. Solo corta con tu aprobación. Después vuelve a transcribir el corte desde cero para revisarlo.</p>
+<p class="analogia">Como en el día a día: cuando alguien revisa un texto, tacha la frase repetida y te muestra qué quitó antes de pasarlo en limpio.</p>
+<ul class="chips"><li>ningún silencio de más de 0,7 s</li><li>sin frases repetidas</li><li>corta solo con tu aprobación</li></ul>
+</div>
+</article>
+
+<article class="jeito-l">
+<div class="scan r-cena" data-cena="5"><div class="ctl"><span>El mapa de ritmo, versiones 1 y 2</span><button data-btn="" type="button">Pausar</button></div>
+<p class="lbl">Gráficos a lo largo de los 23,8 s</p>
+<div class="tl">
+<i class="g" data-at="1" style="left:1.3%;width:9.3%"></i><i class="rx" data-at="3" style="left:1.3%;width:9.3%"></i>
+<i class="g" data-at="1" style="left:11.4%;width:9.7%"></i><i class="rx" data-at="3" style="left:11.4%;width:9.7%"></i>
+<i class="g" data-at="1" style="left:23.6%;width:5.4%"></i><i class="rx" data-at="3" style="left:23.6%;width:5.4%"></i>
+<i class="g" data-at="1" style="left:29.2%;width:10.5%"></i>
+<i class="g" data-at="1" style="left:48%;width:8.4%"></i><i class="rx" data-at="3" style="left:48%;width:8.4%"></i>
+<i class="g" data-at="1" style="left:58.9%;width:12.2%"></i><i class="rx" data-at="3" style="left:58.9%;width:12.2%"></i>
+<i class="det" data-at="4" style="left:73.7%;width:5.9%"></i>
+<i class="g" data-at="1" style="left:83.8%;width:16.2%"></i>
+</div>
+<div class="eixo"><span>0 s</span><span>23,8 s</span></div>
+<div class="met" data-at="2"><span>Versión 1: 7 gráficos</span><span>17,7 por minuto</span><span>rostro tapado el 72% del tiempo</span><span class="mau">9 errores · RECHAZADA</span></div>
+<p class="nota" data-at="3"><span class="mau">Se eliminan</span> 5 gráficos: los que sobran, los que están demasiado juntos y el que no tenía justificación</p>
+<p class="nota" data-at="4"><span class="bem">Se agrega</span> 1 detalle pequeño con el nombre del kit</p>
+<div class="vd bom" data-at="5">Versión 2: 2 gráficos + 1 detalle · 5,1 por minuto · APROBADA</div>
+</div>
+<div class="jl-txt">
+<p class="num">Medidor 2</p>
+<h3>Ritmo</h3>
+<p class="bom">Decide qué frases llevan un gráfico y por qué.</p>
+<p>Claude escribe el mapa de ritmo. Enumera los fragmentos que llevan un gráfico y explica en una frase por qué conviene mostrarlo. Puede ser un número, una lista o algo que necesitas ver. El medidor rechaza el mapa si hay más de 6 gráficos por minuto, si el rostro queda tapado más del 35% del tiempo, si se ve menos de 3 s entre gráficos o si algún gráfico no tiene justificación.</p>
+<p class="analogia">Como en el día a día: demasiada sal arruina el plato. El medidor cuenta las pizcas.</p>
+<ul class="chips"><li>hasta 6 gráficos por minuto</li><li>rostro tapado hasta el 35% del tiempo</li><li>cada gráfico tiene una justificación</li></ul>
+</div>
+</article>
+
+<article class="jeito-l">
+<div class="scan l-cena" data-cena="7"><div class="ctl"><span>El código de los gráficos frente al estilo visual</span><button data-btn="" type="button">Pausar</button></div>
+<p class="lbl">Los nombres de los colores de tu estilo visual</p>
+<div class="paleta">
+<div data-at="1"><i style="background:#0c0c10"></i>fondo</div>
+<div data-at="1"><i style="background:#16161e"></i>superficie</div>
+<div data-at="1"><i style="background:#e9e9ee"></i>texto</div>
+<div data-at="1"><i style="background:#FACC15"></i>acento</div>
+</div>
+<p class="lbl">Qué usó la versión 1</p>
+<div class="l-lin" data-at="2"><i class="sw" style="background:#8b5cf6"></i><span>morado</span><b class="mau">sin nombre</b></div>
+<div class="l-lin" data-at="3"><i class="sw" style="background:#c4b5fd"></i><span>lila</span><b class="mau">sin nombre</b></div>
+<div class="l-lin" data-at="4"><span class="aa">Aa</span><span>letra de 24 y 28 px · mínimo 48</span><b class="mau">2 errores</b></div>
+<div class="l-lin" data-at="5"><span class="aa">Ff</span><span>un tipo de letra de más · máximo 2</span><b class="mau">1 error</b></div>
+<div class="vd ruim" data-at="6">Versión 1: 5 errores · RECHAZADA</div>
+<div class="vd bom" data-at="7">Versión 2: solo el color de acento del estilo visual, letra de 48 y 56 px, 2 tipos de letra · APROBADA</div>
+</div>
+<div class="jl-txt">
+<p class="num">Medidor 3</p>
+<h3>Estilo visual</h3>
+<p class="bom">Hace que todos los gráficos sigan tu estilo visual.</p>
+<p>Puedes describir tu estilo visual en un archivo o mostrarle a Claude de 2 a 4 capturas de videos que te gusten y corregir lo que interprete mal. Antes de convertir cada gráfico en video, el medidor revisa su código. Cada color debe tener un nombre en tu estilo visual. Se permiten hasta 2 tipos de letra y el texto debe medir al menos 48 px para que se lea en el celular.</p>
+<p class="analogia">Como en el día a día: si trabajas en una tienda con uniforme, la camisa tiene que ser del color indicado, por más bonita que sea la de otro color.</p>
+<ul class="chips"><li>cada color tiene un nombre</li><li>hasta 2 tipos de letra</li><li>letra de 48 px o más</li></ul>
+</div>
+</article>
+
+<article class="jeito-l">
+<div class="scan g-cena" data-cena="5"><div class="ctl"><span>La hoja de revisión de los gráficos</span><button data-btn="" type="button">Pausar</button></div>
+<p class="lbl">Hoja de fotogramas · de 22,7 a 23,4 s</p>
+<div class="folha">
+<div class="qd" data-at="1"><span class="t">22,7 s</span><i class="rosto"></i><i class="ombro"></i><span class="ch" data-at="2">RÉGUA</span><i class="alerta" data-at="3"></i></div>
+<div class="qd" data-at="1"><span class="t">23,0 s</span><i class="rosto"></i><i class="ombro"></i><span class="ch" data-at="2">RÉGUA</span><i class="alerta" data-at="3"></i></div>
+<div class="qd" data-at="1"><span class="t">23,4 s</span><i class="rosto"></i><i class="ombro"></i><span class="ch" data-at="2">RÉGUA · FREIO</span><i class="alerta" data-at="3"></i></div>
+</div>
+<p class="nota" data-at="3"><span class="mau">Error</span> El mapa decía “no tapa el rostro”. En la hoja se ve que las tarjetas tapan la barbilla.</p>
+<p class="lbl" data-at="4">Arreglo: cámara en una tarjeta</p>
+<div class="folha" data-at="4">
+<div class="qd cartao"><span class="ch">RÉGUA</span><i class="moldura"></i><i class="rosto"></i></div>
+<div class="qd cartao"><span class="ch">RÉGUA</span><i class="moldura"></i><i class="rosto"></i></div>
+<div class="qd cartao"><span class="ch">RÉGUA · FREIO</span><i class="moldura"></i><i class="rosto"></i></div>
+</div>
+<div class="vd bom" data-at="5">Rostro al 72% de la pantalla, abajo. Texto arriba · regla R1 reescrita</div>
+</div>
+<div class="jl-txt">
+<p class="num">Medidor 4</p>
+<h3>Gráficos</h3>
+<p class="bom">Hace que cada gráfico aparezca en la palabra indicada sin taparte el rostro.</p>
+<p>Claude escribe un guion breve para cada gráfico y lo anima con HyperFrames. El guion dice qué se ve, en qué palabra aparece y dónde queda. Antes de animarlos todos, el kit crea hojas de fotogramas del video real, como un guion gráfico. En la demostración, la hoja mostró que las tarjetas tapaban la barbilla. El arreglo fue poner la cámara en una tarjeta. El rostro se reduce al 72% de la pantalla y queda abajo. El texto va arriba.</p>
+<p class="analogia">Como en el día a día: en el probador descubres que la ropa que se veía bien en el gancho te queda apretada.</p>
+<ul class="chips"><li>el kit crea las hojas de fotogramas</li><li>Claude anima los gráficos</li><li>primero se aprueba un gráfico</li></ul>
+</div>
+</article>
+
+<article class="jeito-l">
+<div class="scan s-cena" data-cena="6"><div class="ctl"><span>El volumen antes y después</span><button data-btn="" type="button">Pausar</button></div>
+<p class="lbl">Volumen en LUFS, la medida que usan las redes sociales</p>
+<div class="med">
+<span class="e" style="left:0">−24</span><span class="e" style="right:0">−10</span>
+<i class="esc"></i>
+<i class="alvo" data-at="1" style="left:67.9%;width:7.1%"></i>
+<i class="ag ant" data-at="2" style="left:30%"><b>antes −19,8</b></i>
+<i class="ag dep" data-at="4" style="left:69.3%"><b>después −14,3</b></i>
+</div>
+<p class="nota" data-at="1"><span class="bem">Objetivo</span> −14 LUFS, con un margen de 0,5 hacia arriba o hacia abajo</p>
+<p class="lbl">Pico en dBTP · límite −1,5</p>
+<div class="med">
+<span class="e" style="left:0">−6</span><span class="e" style="right:0">0</span>
+<i class="esc"></i>
+<i class="lim" style="left:75%"></i>
+<i class="ag ant" data-at="3" style="left:40%"><b>antes −3,6</b></i>
+<i class="ag dep" data-at="5" style="left:71.7%"><b>después −1,7</b></i>
+</div>
+<div class="vd bom" data-at="6">−14,3 LUFS y pico de −1,7 dBTP · APROBADO</div>
+<p class="nota" data-at="6"><span class="bem">Efectos</span> Se generaron 8 con código y se usaron 7. A ti te toca escucharlos.</p>
+</div>
+<div class="jl-txt">
+<p class="num">Medidor 5</p>
+<h3>Sonido</h3>
+<p class="bom">Ajusta el volumen al estándar de las redes sociales y limita el pico.</p>
+<p>El kit genera 8 efectos sonoros con código, libres de derechos de autor. Los mezcla con tu voz y baja la música cuando hablas. Al final, ajusta el volumen a −14 LUFS, la medida que usan las redes sociales, y limita el pico a −1,5 dBTP para evitar distorsiones. Claude no puede escuchar el audio. Revísalo con audífonos y con el altavoz del celular.</p>
+<p class="analogia">Como en el día a día: el volumen de la tele se mantiene cuando empieza el comercial.</p>
+<ul class="chips"><li>−14 LUFS, con un margen de 0,5</li><li>pico de hasta −1,5 dBTP</li><li>tú revisas el sonido</li></ul>
+</div>
+</article>
+
+<article class="jeito-l">
+<div class="scan p-cena" data-cena="5"><div class="ctl"><span>El arreglo de un fragmento</span><button data-btn="" type="button">Pausar</button></div>
+<p class="lbl">El video final · 23,845 s</p>
+<div class="tl">
+<i class="pv" data-at="1" style="left:0;width:100%"></i>
+<i class="pj" data-at="2" style="left:26.8%;width:14.7%"></i>
+<i class="pn" data-at="3" style="left:26.8%;width:14.7%"></i>
+<i class="pf" data-at="4" style="left:26%"></i>
+<i class="pf" data-at="4" style="left:40.7%"></i>
+</div>
+<div class="eixo"><span>0 s</span><span>6,4 s · 9,9 s</span><span>23,845 s</span></div>
+<p class="nota" data-at="2"><span class="mau">Detectado</span> un defecto en la hoja de fotogramas, entre 6,4 y 9,9 s</p>
+<p class="nota" data-at="3"><span class="bem">Corregido</span> solo ese fragmento</p>
+<p class="nota" data-at="4"><span class="bem">Unión</span> fundido de 0,2 s al inicio y al final</p>
+<div class="vd bom" data-at="5">Antes 23,845 s · después 23,845 s · audio intacto</div>
+</div>
+<div class="jl-txt">
+<p class="num">Medidor 6</p>
+<h3>Revisión</h3>
+<p class="bom">Revisa el video completo, fotograma a fotograma, antes de que lo veas.</p>
+<p>El kit reúne 10 fotogramas por segundo en hojas. Busca imágenes congeladas, pantallas negras, destellos y fragmentos sin movimiento de más de 4 s. Si el arreglo dura menos de 10 s, rehace solo ese fragmento y lo une al resto con un fundido de 0,2 s. La duración y el audio se mantienen. Al final, una sesión de Claude que no participó en la edición vuelve a revisar el video.</p>
+<p class="analogia">Como en el día a día: cambias el azulejo roto y dejas el resto de la pared intacto.</p>
+<ul class="chips"><li>nada sin movimiento por más de 4 s</li><li>el arreglo conserva la duración</li><li>la revisión está a cargo de otra sesión</li></ul>
+</div>
+</article>
+
+</div>
+<div class="tabela-wrap">
+<table class="tabela">
+<thead><tr><th>Medidor</th><th>Qué revisa</th><th>Cuándo aprueba</th><th>En la demostración</th></tr></thead>
+<tbody>
+<tr><th>1. Corte</th><td>silencios, frases repetidas e inicios en falso</td><td>ningún silencio de más de 0,7 s y ninguna frase repetida</td><td>32,3 s → 23,8 s</td></tr>
+<tr><th>2. Ritmo</th><td>el mapa de ritmo con las frases que llevan un gráfico</td><td>hasta 6 por minuto, rostro tapado hasta el 35% del tiempo, 3 s con el rostro visible entre gráficos y una justificación para cada gráfico</td><td>7 gráficos rechazados, 2 + 1 detalle aprobados</td></tr>
+<tr><th>3. Estilo visual</th><td>si el código de cada gráfico sigue tu estilo visual</td><td>cada color tiene un nombre, hasta 2 tipos de letra y ningún texto de menos de 48 px</td><td>5 errores en la versión 1, cero en la 2</td></tr>
+<tr><th>4. Gráficos</th><td>hojas de fotogramas del video real</td><td>cada gráfico aparece en la palabra indicada y deja el rostro visible</td><td>tarjetas sobre la barbilla → cámara en una tarjeta</td></tr>
+<tr><th>5. Sonido</th><td>el volumen final y el pico</td><td>−14 LUFS con un margen de 0,5 y un pico de hasta −1,5 dBTP</td><td>−19,8 → −14,3 LUFS</td></tr>
+<tr><th>6. Revisión</th><td>el video completo, 10 fotogramas por segundo</td><td>sin imágenes congeladas, pantallas negras ni fragmentos sin movimiento de más de 4 s. El arreglo conserva la duración.</td><td>fragmento de 6,4–9,9 s corregido, 23,845 s antes y después</td></tr>
+</tbody>
+</table>
+</div>
+</div></section>
+
+<section id="demo"><div class="wrap">
+<p class="kicker">Antes y después</p>
+<h2>El mismo fragmento, antes y después de la edición</h2>
+<p class="sub">Preparamos el video de la izquierda para mostrar el corte. Tomamos un fragmento real de un video del avatar de Nei, de INEMA, y le agregamos una frase repetida y una pausa de 5 s. Es una versión preparada para la demostración. A la derecha está el resultado que entregó el editor tras aplicar los 6 criterios.</p>
+<div class="demo">
+<figure><video controls playsinline preload="metadata" src="../assets/demo-bruto.mp4#t=0.5"></video><figcaption>Antes: el video preparado para la demo, 32,3 s (en portugués)</figcaption></figure>
+<figure><video controls playsinline preload="metadata" src="../assets/demo-final.mp4#t=0.5"></video><figcaption>Después: el reel editado, 23,8 s (en portugués)</figcaption></figure>
+</div>
+</div></section>
+
+<section id="importantes"><div class="wrap">
+<p class="kicker">Preguntas importantes</p>
+<h2>Cuatro preguntas antes de entregar tu video</h2>
+
+<div class="questao">
+<h3 class="q-tit"><span>1</span>¿Necesito saber editar videos?</h3>
+<p class="sub">No. Solo necesitas saber grabar y decir sí o no. Claude y el kit se encargan del trabajo mecánico.</p>
+<div class="duas">
+<figure class="q-img"><img alt="Manos ajustando un celular en un trípode de mesa, con una laptop de edición al fondo" height="507" loading="lazy" src="../assets/q-celular.jpg" width="760"/></figure>
+<div class="bloco">
+<h3>Haces tres cosas</h3>
+<ul class="lista sim">
+<li><div><strong>Graba el video original</strong><span>Usa el celular en vertical. Si te equivocas, deja 1 s de silencio y repite toda la frase.</span></div></li>
+<li><div><strong>Di sí o no en cada etapa de aprobación</strong><span>El editor te muestra qué cambió y los resultados de cada medidor.</span></div></li>
+<li><div><strong>Mira el video al final</strong><span>Una vez, en el celular y con sonido.</span></div></li>
+</ul>
+</div>
+</div>
+<p class="analogia"><b>Como en el día a día:</b> quien encarga una obra aprueba el plano y revisa el trabajo antes de pagar. De colocar los ladrillos se encarga el albañil.</p>
+</div>
+
+<div class="questao">
+<h3 class="q-tit"><span>2</span>¿Y si algo se ve mal aunque pase el medidor?</h3>
+<p class="sub">Puede pasar. El medidor solo sirve para comprobar números. Un gráfico puede cumplirlo y aun así verse aburrido.</p>
+<div class="duas">
+<figure class="q-img"><img alt="Mujer con audífonos mirando con atención un video en el celular" height="507" loading="lazy" src="../assets/q-assiste.jpg" width="760"/></figure>
+<div class="bloco">
+<h3>Por eso hay dos revisiones sin números</h3>
+<ul class="lista sim">
+<li><div><strong>Un revisor independiente</strong><span>Otra sesión de Claude vuelve a revisar los cortes y la sincronización. También transcribe el audio final desde cero. El video solo se entrega con su aprobación.</span></div></li>
+<li><div><strong>Miras el video al final</strong><span>El gusto es tuyo. Si algo no te gusta, dejas un comentario y ese comentario se convierte en una regla (pregunta 3).</span></div></li>
+</ul>
+</div>
+</div>
+<p class="analogia"><b>Como en el día a día:</b> el corrector ortográfico detecta errores de escritura. Decidir si el texto es bueno te toca a ti.</p>
+</div>
+
+<div class="questao">
+<h3 class="q-tit"><span>3</span>¿Y si algo no me gusta?</h3>
+<p class="sub">Dejas un comentario y el editor reescribe una regla a partir de él. Las reglas quedan en un archivo tuyo que el editor lee antes de cada video. Cada cambio queda en la regla que ya tenías.</p>
+<div class="duas">
+<figure class="q-img"><img alt="Cuaderno abierto con una línea tachada y otra reescrita debajo, al lado de un celular" height="507" loading="lazy" src="../assets/q-regra.jpg" width="760"/></figure>
+<div class="bloco">
+<h3>Los dos comentarios de la demostración</h3>
+<ul class="lista">
+<li><div><strong>Comentario 1: “El 10× me tapó la boca”</strong><span>De ahí sale la regla R1: “Los títulos nunca me tapan la cara.”</span></div></li>
+<li><div><strong>Comentario 2: “Otra vez, el texto “RÉGUA” quedó sobre mi barba”</strong><span>Así se actualiza la regla R1: “Deja 40 px de separación entre cualquier texto y mi cara, incluida la barba y el pelo. Cuando mi cara ocupa la pantalla, pon la imagen de la cámara en una tarjeta y coloca el texto del gráfico arriba. Compruébalo cuadro por cuadro en la hoja de revisión.”</span></div></li>
+</ul>
+<p class="medido">Una buena regla dice qué hacer, cómo hacerlo y cómo revisarlo. El editor te muestra la versión anterior y la nueva, y espera tu aprobación.</p>
+</div>
+</div>
+<p class="analogia"><b>Como en el día a día:</b> si el pastel de la familia queda apelmazado, corriges la receta en el cuaderno para que quede bien la próxima vez.</p>
+</div>
+
+<div class="questao">
+<h3 class="q-tit"><span>4</span>¿De qué te encargas tú y de qué se encarga la IA?</h3>
+<p class="sub">Tú decides el contenido y lo que te gusta. Claude y el kit se encargan de las tareas mecánicas que se pueden medir.</p>
+<div class="duas">
+<figure class="q-img"><img alt="Mano que sostiene el celular con el pulgar justo encima de un botón, antes de publicar" height="507" loading="lazy" src="../assets/q-publicar.jpg" width="760"/></figure>
+<div class="bloco">
+<h3>Lo que te toca</h3>
+<ul class="lista sim">
+<li><div><strong>Grabar y decidir qué decir</strong><span>El gancho y el mensaje son tuyos. Si el editor quiere quitar una frase que quedó bien, primero te pregunta.</span></div></li>
+<li><div><strong>Decidir qué te gusta</strong><span>Das el sí en cada etapa de aprobación y dejas tu comentario al final.</span></div></li>
+<li><div><strong>Publicar</strong><span>El editor deja el video final en tu carpeta para que tú lo publiques.</span></div></li>
+</ul>
+</div>
+</div>
+<p class="analogia"><b>Como en el día a día:</b> en un viaje por aplicación, el conductor maneja y tú eliges el destino.</p>
+</div>
+</div></section>
+
+<section id="precisa"><div class="wrap">
+<p class="kicker">Antes de instalar</p>
+<h2>Qué necesitas y qué no promete el kit</h2>
+<div class="duas">
+<div class="bloco">
+<h3>Necesitas</h3>
+<ul class="lista sim">
+<li><div><strong>Una computadora con Python 3 y FFmpeg.</strong><span>Python es el lenguaje de los programas del kit. FFmpeg es un programa gratis que corta y mide videos. Claude los instala con tu permiso.</span></div></li>
+<li><div><strong>Claude Code u otro agente que pueda ejecutar comandos.</strong><span>Claude Code es el Claude que trabaja en tu computadora y siempre te pide permiso. Requiere un plan de pago de Claude.</span></div></li>
+<li><div><strong>Whisper para transcribir.</strong><span>Es un programa gratis que convierte tu voz en texto en tu computadora. Te indica en qué momento dices cada palabra.</span></div></li>
+<li><div><strong>HyperFrames para animar los gráficos.</strong><span>Es un programa gratis que convierte páginas web en videos. Claude lo usa para crear las animaciones.</span></div></li>
+</ul>
+</div>
+<div class="bloco">
+<h3>El kit no promete</h3>
+<ul class="lista">
+<li><div><strong>Editar sin tu ayuda.</strong><span>Se detiene en cada paso que requiere tu aprobación y espera a que le des permiso para seguir.</span></div></li>
+<li><div><strong>Publicar.</strong><span>El video final queda en tu carpeta. Tú lo publicas.</span></div></li>
+<li><div><strong>Escuchar el audio por ti.</strong><span>Mide el volumen y su nivel máximo. Solo al escuchar el video puedes saber si la música queda bien.</span></div></li>
+<li><div><strong>Hacer que el video se vuelva viral.</strong><span>El kit revisa la edición y deja a tu criterio la elección del tema y el gancho.</span></div></li>
+</ul>
+</div>
+</div>
+</div></section>
+
+<section id="comecar"><div class="wrap"><div class="col">
+<p class="kicker">En la práctica</p>
+<h2>Para empezar, pega esta instrucción en Claude Code</h2>
+<ol class="tres">
+<li><p>Abre Claude Code (o tu agente) en una carpeta tuya.</p></li>
+<li><p>Pega la instrucción. El agente descarga el kit, ejecuta las pruebas y te dice qué falta instalar. No instala nada sin tu permiso.</p></li>
+<li><p>Muéstrale de 2 a 4 capturas de videos que te gusten. El agente describe tu estilo por escrito y puedes corregirlo. Luego basta con decirle: «Edita este video sin editar».</p></li>
+</ol>
+<div class="pedido">
+<div class="pedido-barra">
+<p>La instrucción es para la IA. Solo tienes que copiarla, sin necesidad de entenderla.</p>
+<button class="btn" id="copiar" type="button">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span id="copiarTxt">Copiar la instrucción</span></button>
+</div>
+<pre id="pedidoTxt">Descarga https://github.com/inematds/editor-de-reels, lee el README y la skill en skill/editor-de-reels/SKILL.md, ejecuta las pruebas y dime qué falta instalar. No instales nada sin mi permiso. Luego crea mi carpeta de reglas y ayúdame a escribir mi archivo estilo.md a partir de 2 a 4 capturas de videos que me gustan.</pre>
+</div>
+<span aria-live="polite" class="vh" id="aviso" role="status"></span>
+<div class="cartoes3">
+<div class="bloco"><h3>¿Solo quieres entender cómo funciona sin instalar nada?</h3><p class="mut">Mira el <a href="#demo">antes y después</a> y los 6 medidores de arriba. Los mapas, las reglas y las pruebas de la demostración están en el repositorio.</p></div>
+<div class="bloco"><h3>¿Dónde lo descargo?</h3><p class="mut">No hay instalador. Claude descarga por ti el kit, que es una carpeta con programas. El repositorio está en <a href="https://github.com/inematds/editor-de-reels" target="_blank" rel="noopener">github.com/inematds/editor-de-reels</a>.</p></div>
+<div class="bloco"><h3>¿Tienes perfil técnico?</h3><p class="mut">Los comandos y los archivos están en el <a href="https://github.com/inematds/editor-de-reels/blob/main/README.es.md" target="_blank" rel="noopener">README</a>. Para armar el kit desde cero, consulta la <a href="https://github.com/inematds/editor-de-reels/blob/main/PLAYBOOK.md" target="_blank" rel="noopener">guía de implementación</a>.</p></div>
+</div>
+</div></div></section>
+
+<section id="video" data-gv-secao hidden><div class="wrap">
+<p class="kicker">Videos</p>
+<h2>Mira el proyecto en video</h2>
+
+<!-- VIDEOS:INICIO (gerado por guia-videos; não editar à mão) -->
+
+
+<!-- VIDEOS:FIM -->
+</div></section>
+
+
+
+<section id="prova"><div class="wrap">
+<p class="kicker">Medido</p>
+<h2>Medido en la demostración del 20 de diciembre de 2026</h2>
+<div class="numeros">
+<div class="numero"><b>32,3 → 23,8 s</b><span>Se quitó la frase repetida y se eliminaron las pausas de 5,0 s y de 1,2 s. El medidor rechazó el video original y aprobó el recorte.</span></div>
+<div class="numero"><b>7 → 2</b><span>gráficos en el mapa de ritmo. La versión con 7 gráficos falló con 9 errores (17,7 por minuto, con el rostro tapado el 72% del tiempo). La versión con 2 gráficos y 1 detalle pasó con 5,1 errores por minuto.</span></div>
+<div class="numero"><b>5 errores</b><span>en el diseño de la versión 1: 2 colores sin nombre, texto de 24 y 28 px y una tercera fuente. La versión 2 pasó el medidor.</span></div>
+<div class="numero"><b>−19,8 → −14,3</b><span>LUFS, la unidad que se usa para medir el volumen en redes sociales. El pico pasó de −3,6 a −1,7 dBTP. Aprobado.</span></div>
+<div class="numero"><b>23,845 s</b><span>de duración antes y después de corregir el tramo de 6,4 a 9,9 s. No hubo que rehacer todo el video ni tocar el audio.</span></div>
+<div class="numero"><b>8 hojas</b><span>de revisión con 239 fotogramas, 30 por hoja.</span></div>
+<div class="numero"><b>7 de 8</b><span>efectos de sonido generados con código se usaron en el video.</span></div>
+<div class="numero"><b>10 de 10</b><span>pruebas automáticas del kit se completaron con éxito.</span></div>
+</div>
+<p class="sub fonte">Fuente: demostración del 20 de diciembre de 2026. Los informes, los mapas y las hojas están en la carpeta de evidencias del repositorio.</p>
+</div></section>
+
+<section id="perguntas"><div class="wrap"><div class="col">
+<p class="kicker">Preguntas</p>
+<h2>Preguntas antes de empezar</h2>
+<div class="faq">
+<details><summary>¿Cuesta algo?</summary><p>El kit es gratis y abierto. Todo funciona en tu computadora. Python, FFmpeg, Whisper y HyperFrames son gratis y no requieren servicios de pago. Para usar Claude Code, pagas el plan de Claude.</p></details>
+<details><summary>¿Funciona con otros agentes además de Claude?</summary><p>Sí, con cualquier agente que pueda ejecutar comandos en tu computadora. La guía de trabajo se escribió para Claude Code. Cualquier otro agente puede leer el mismo archivo y seguir los pasos.</p></details>
+<details><summary>¿Publica en Instagram o TikTok?</summary><p>No. El video final queda en tu carpeta. Lo publicas por tu cuenta.</p></details>
+<details><summary>¿Y si me equivoco mucho al grabar?</summary><p>Graba como hablas normalmente. Si te equivocas, guarda 1 s de silencio y repite la frase completa. El programa conserva la última versión y te muestra qué partes va a quitar antes de cortar.</p></details>
+</div>
+</div></div></section>
+
+<section class="fecho"><div class="wrap">
+<h2>¿Cuánto tiempo te toma hoy editar un reel?</h2>
+<p>El kit Editor con medidor está gratis en inema.club, directo en internet.</p>
+<div class="cta"><a class="btn" href="#comecar">Copiar la instrucción</a></div>
+<p class="tresv"><a href="https://github.com/inematds/editor-de-reels/blob/main/README.es.md" target="_blank" rel="noopener">Cómo instalarlo (README)</a><a href="https://github.com/inematds/editor-de-reels/blob/main/PLAYBOOK.md" target="_blank" rel="noopener">Créalo desde cero (guía)</a><a href="https://github.com/inematds/editor-de-reels" target="_blank" rel="noopener">El kit en GitHub</a></p>
+</div></section>
+
+</main>
+
+<footer><div class="wrap">
+  <nav aria-label="Pie de página">
+    <span>Editor con medidor · kit de INEMA</span>
+    <a class="inema" href="https://inema.club" target="_blank" rel="noopener">INEMA.CLUB</a>
+    <a href="https://github.com/inematds/editor-de-reels" target="_blank" rel="noopener">GitHub</a>
+  </nav>
+  <button class="tema" id="tema" type="button">Tema claro</button>
+</div></footer>
+<script>
+var T={"temaClaro": "Tema claro", "temaEscuro": "Tema oscuro", "copiado": "Copiado", "avisoCopiado": "Instrucción copiada.", "selecione": "Selecciona el texto y copia", "pausar": "Pausar", "repetir": "Repetir"};
+(function(){
+  var K='editor-de-reels-theme', b=document.body, t=document.getElementById('tema');
+  function rot(){ t.textContent = b.classList.contains('light') ? T.temaEscuro : T.temaClaro; }
+  try{ if(localStorage.getItem(K)==='light') b.classList.add('light'); }catch(e){}
+  rot();
+  t.addEventListener('click',function(){
+    var l=b.classList.toggle('light'); rot();
+    try{ localStorage.setItem(K, l?'light':'dark'); }catch(e){}
+  });
+
+  var bt=document.getElementById('copiar'), lb=document.getElementById('copiarTxt'),
+      tx=document.getElementById('pedidoTxt'), av=document.getElementById('aviso'), orig=lb.textContent, timer;
+  function ok(){ lb.textContent=T.copiado; av.textContent=T.avisoCopiado; clearTimeout(timer);
+    timer=setTimeout(function(){ lb.textContent=orig; av.textContent=''; },2500); }
+  function falhou(){ lb.textContent=T.selecione; var r=document.createRange(); r.selectNodeContents(tx);
+    var s=window.getSelection(); s.removeAllRanges(); s.addRange(r); }
+  function direto(){
+    var a=document.createElement('textarea'); a.value=tx.textContent; a.setAttribute('readonly','');
+    a.style.position='fixed'; a.style.opacity='0'; document.body.appendChild(a); a.select();
+    var feito=false; try{ feito=document.execCommand('copy'); }catch(e){}
+    document.body.removeChild(a); return feito;
+  }
+  bt.addEventListener('click',function(){
+    if(direto()){ ok(); return; }
+    var resolvido=false;
+    function fim(f){ return function(){ if(!resolvido){ resolvido=true; f(); } }; }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      try{ navigator.clipboard.writeText(tx.textContent).then(fim(ok), fim(falhou)); }catch(e){ fim(falhou)(); }
+      setTimeout(fim(falhou),1500);
+    }else{ falhou(); }
+  });
+})();
+
+/* Um loop rAF só, parado fora da tela; movimento reduzido = estado final parado. */
+(function(){
+  var reduz=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches, FIM=3500;
+  var cenas=[].slice.call(document.querySelectorAll('[data-cena]')).map(function(el){
+    var n=+el.getAttribute('data-cena'),passo=+(el.getAttribute('data-ms')||700),btn=el.querySelector('[data-btn]');
+    var s={el:el,passo:passo,total:n*passo+FIM,t:0,vis:false,play:!reduz,btn:btn,its:[].slice.call(el.querySelectorAll('[data-at]'))};
+    btn.onclick=function(){if(s.t>=s.total-1){s.t=0;s.play=true}else s.play=!s.play;btn.textContent=s.play?T.pausar:T.repetir;kick()};
+    if(reduz){s.t=s.total-1;btn.textContent=T.repetir}
+    desenha(s);return s});
+  function desenha(s){var k=Math.floor(s.t/s.passo);s.its.forEach(function(e){var a=+e.getAttribute('data-at');e.classList.toggle('on',k>=a);e.classList.toggle('cur',k===a)})}
+  var io='IntersectionObserver' in window?new IntersectionObserver(function(es){es.forEach(function(e){cenas.forEach(function(s){if(s.el===e.target)s.vis=e.isIntersecting})});kick()},{threshold:.2}):null;
+  cenas.forEach(function(s){if(io)io.observe(s.el);else s.vis=true});
+  var rodando=false,ult=0;
+  function kick(){if(!rodando&&cenas.some(function(s){return s.vis&&s.play})){rodando=true;ult=performance.now();requestAnimationFrame(loop)}}
+  function loop(now){var dt=Math.min(64,now-ult),algum=false;ult=now;cenas.forEach(function(s){if(!s.vis||!s.play)return;algum=true;s.t+=dt;if(s.t>=s.total){if(reduz){s.t=s.total-1;s.play=false;s.btn.textContent=T.repetir}else s.t=0}desenha(s)});if(algum)requestAnimationFrame(loop);else rodando=false}
+  kick();
+})();
+</script>
+</body>
+</html>
