@@ -1,0 +1,9 @@
+{"duracao": 23.76, "trechos": [
+ {"desde": 0.3, "ate": 2.5, "frase": "você está pedindo pouco para a IA", "capa": "grafico", "por_que": "gancho em texto"},
+ {"desde": 2.7, "ate": 5.0, "frase": "você pede melhore isto", "capa": "captura", "por_que": "mostrar um chat"},
+ {"desde": 5.6, "ate": 6.9, "frase": "hoje você vai aprender", "capa": "imagem", "por_que": "imagem de escola"},
+ {"desde": 6.9, "ate": 9.4, "frase": "pedir dez vezes mais", "capa": "grafico", "por_que": "um número"},
+ {"desde": 11.4, "ate": 13.4, "frase": "o nome disso é pedido ambicioso", "capa": "grafico", "por_que": ""},
+ {"desde": 14.0, "ate": 16.9, "frase": "kit grátis do INEMA", "capa": "captura", "por_que": "algo nomeado: o site"},
+ {"desde": 19.9, "ate": 23.76, "frase": "com régua e freio", "capa": "grafico", "por_que": "lista de 2 coisas"}
+]}

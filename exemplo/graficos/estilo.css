@@ -1,0 +1,11 @@
+@import url('https://fonts.googleapis.com/css2?family=Sora:wght@700;800&family=JetBrains+Mono:wght@600&display=block');
+html,body{margin:0;width:1080px;height:1920px;background:transparent;overflow:hidden}
+.peito{position:absolute;left:90px;right:90px;top:170px;display:flex;justify-content:center;gap:28px}
+.card{background:#16161e;border:3px solid #272730;border-radius:28px;padding:30px 48px;color:#e9e9ee;
+  font-family:'Sora',sans-serif;font-weight:800;font-size:64px;line-height:1.05;text-align:center}
+.card b{color:#FACC15}
+.num{font-size:150px;color:#FACC15;display:block}
+.chip{background:#FACC15;color:#1a1206;border-radius:999px;padding:22px 48px;font-family:'JetBrains Mono',monospace;
+  font-weight:600;font-size:56px}
+.rotulo{position:absolute;left:60px;top:120px;background:#0c0c10;color:#e9e9ee;border:3px solid #FACC15;border-radius:16px;
+  padding:12px 26px;font-family:'JetBrains Mono',monospace;font-size:48px}

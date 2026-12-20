@@ -1,0 +1,37 @@
+{
+  "bruto": "bruto.mp4",
+  "duracao_antes": 32.27,
+  "duracao_depois": 23.76,
+  "ilhas": 3,
+  "ilhas_que_ficam": 2,
+  "tirado": [
+    "10.41-12.99s \"Hoje você vai aprender a pedir 10 vezes mais.\": repete a ilha 3 (parecida 100%); fica a última"
+  ],
+  "itens": [
+    {
+      "n": 1,
+      "desde": 0.0,
+      "ate": 5.53,
+      "texto": "Você está pedindo pouco para a inteligência artificial. Você pede, melhore isto, e ela te entrega um ajuste.",
+      "fica": true,
+      "motivo": ""
+    },
+    {
+      "n": 2,
+      "desde": 10.41,
+      "ate": 12.99,
+      "texto": "Hoje você vai aprender a pedir 10 vezes mais.",
+      "fica": false,
+      "motivo": "repete a ilha 3 (parecida 100%); fica a última"
+    },
+    {
+      "n": 3,
+      "desde": 14.04,
+      "ate": 32.27,
+      "texto": "Hoje você vai aprender a pedir 10 vezes mais. E no fim, eu te mostro o que aconteceu quando a gente mediu. O nome disso é pedido ambicioso. E tem um kit grátis do Inema para você fazer isso sem saber programar. O Prompts 10x. Ele pega o seu pedido de sempre e transforma num pedido 10 vezes maior, com régua e freio.",
+      "fica": true,
+      "motivo": ""
+    }
+  ],
+  "proximo_passo": "leia 'tirado'. Concorda? python3 -m kit corte aplicar <proposta> <saida.mp4>"
+}

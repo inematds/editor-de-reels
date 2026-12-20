@@ -1,0 +1,10 @@
+{"duracao": 23.76,
+ "movimentos": [2.7, 5.7, 11.4, 14.4],
+ "trechos": [
+ {"desde": 6.9, "ate": 9.4, "frase": "pedir dez vezes mais", "capa": "grafico", "cobre_rosto": false,
+  "por_que": "um número: o 10× é a promessa do vídeo"},
+ {"desde": 17.5, "ate": 18.9, "frase": "o prompts10x", "capa": "detalhe",
+  "por_que": "algo nomeado: o nome do kit fica escrito, pequeno, sem cobrir o rosto"},
+ {"desde": 19.9, "ate": 23.76, "frase": "pedido dez vezes maior, com régua e freio", "capa": "grafico", "cobre_rosto": false,
+  "por_que": "lista de 2 coisas: uma ficha entra com cada palavra (régua 22,8 s; freio 23,4 s)"}
+]}

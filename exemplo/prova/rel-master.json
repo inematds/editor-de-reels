@@ -1,0 +1,10 @@
+{
+  "veredito": "APROVADO",
+  "falhas": [],
+  "avisos": [],
+  "antes_lufs": -19.8,
+  "antes_pico": -3.6,
+  "depois_lufs": -14.3,
+  "depois_pico": -1.7,
+  "saida": "final.mp4"
+}
