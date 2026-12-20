@@ -23,7 +23,7 @@ bruto.mp4 ─► transcrever (Whisper) ─► [1 CORTE] propor → você lê →
 - **Precisa:** Python 3.10 ou mais novo, FFmpeg 6 ou mais novo (com `ffprobe`), Git. Opcional: Whisper local
   (`pip install openai-whisper`), Node 18+ e HyperFrames (para animar), Claude Code.
 - **Custo (20/12/2026):** o kit é grátis e local. O Claude Code precisa de um plano pago do Claude. Nenhuma API é chamada pelo kit.
-- **Testado em:** Ubuntu (Linux arm64), Python 3.12, FFmpeg 6.1, em 20/12/2026.
+- **Testado em:** Ubuntu (Linux aarch64), Python 3.12.3, FFmpeg 6.1.1, em 20/12/2026. O Whisper do passo 12 foi testado pelo transcritor local que já estava instalado; o `pip install openai-whisper` em máquina limpa não foi rodado.
 
 ## 3. A árvore final
 

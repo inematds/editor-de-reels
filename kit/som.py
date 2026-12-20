@@ -14,9 +14,9 @@ from . import comum
 
 # nome: (duração, expressão do aevalsrc). t = tempo em segundos.
 PALETA = {
-    "barrido": (0.45, "(random(0)*2-1)*0.5*sin(PI*t/0.45)"),
+    "varrida": (0.45, "(random(0)*2-1)*0.5*sin(PI*t/0.45)"),
     "pop": (0.12, "sin(2*PI*(900-3000*t)*t)*exp(-28*t)"),
-    "tecleo": (0.6, "(random(0)*2-1)*0.6*exp(-60*mod(t,0.075))"),
+    "teclado": (0.6, "(random(0)*2-1)*0.6*exp(-60*mod(t,0.075))"),
     "zumbido": (0.3, "0.35*sgn(sin(2*PI*110*t))*exp(-4*t)"),
     "golpe": (0.5, "sin(2*PI*(70-40*t)*t)*exp(-7*t)"),
     "ding": (0.9, "(sin(2*PI*1320*t)+0.5*sin(2*PI*2640*t))*0.5*exp(-5*t)"),

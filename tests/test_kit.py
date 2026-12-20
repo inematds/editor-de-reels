@@ -102,6 +102,11 @@ class TestSomERevisao(Base):
         v = self.video("v.mp4")
         mix = self.tmp / "mix.mp4"
         som.mixar(v, self.j("e.json", [{"tipo": "pop", "em": 1.0}, {"tipo": "ding", "em": 3.0}]), pal, mix)
+        mus = self.tmp / "musica.wav"
+        ff("-f", "lavfi", "-i", "aevalsrc='0.3*sin(2*PI*440*t)':s=48000:d=2", str(mus))
+        mixm = self.tmp / "mixm.mp4"  # música com ducking (em loop até o fim do vídeo)
+        som.mixar(v, self.j("e2.json", [{"tipo": "pop", "em": 1.0}]), pal, mixm, musica=mus)
+        self.assertAlmostEqual(comum.duracao(mixm), comum.duracao(v), delta=0.1)
         fim = self.tmp / "fim.mp4"
         self.assertEqual(som.master(mix, fim), 0)
         i, p = som.medir(fim)
