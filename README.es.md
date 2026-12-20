@@ -1,6 +1,6 @@
-# Editor de reels con criterios de revisión
+# Editor con medidor
 
-[![Editor de reels con criterios de revisión](guia/assets/banner-es.jpg)](https://inematds.github.io/editor-de-reels/guia/es/)
+[![Editor con medidor](guia/assets/banner-es.jpg)](https://inematds.github.io/editor-de-reels/guia/es/)
 
 **🇧🇷 [Português](README.md) · 🇺🇸 [English](README.en.md) · 🇪🇸 [Español](README.es.md)**
 

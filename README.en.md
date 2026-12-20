@@ -1,6 +1,6 @@
-# Reel editor with quality checks
+# Editor with a Scorecard
 
-[![Reel editor with quality checks](guia/assets/banner-en.jpg)](https://inematds.github.io/editor-de-reels/guia/en/)
+[![Editor with a Scorecard](guia/assets/banner-en.jpg)](https://inematds.github.io/editor-de-reels/guia/en/)
 
 **🇧🇷 [Português](README.md) · 🇺🇸 [English](README.en.md) · 🇪🇸 [Español](README.es.md)**
 
