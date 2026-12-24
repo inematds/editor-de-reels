@@ -48,6 +48,28 @@ Um trecho real do avatar do Nei, **sujado de propósito** (uma tomada repetida e
 
 Provas em [`exemplo/prova/`](exemplo/prova/) e vídeos leves em [`guia/assets/`](guia/assets/).
 
+## O que vem no kit
+
+Este kit serve para editar com a IA os reels que você grava falando para a câmera, com cada etapa conferida e nada aprovado sem o seu sim. Para isso, você recebe:
+
+**As peças principais**
+
+- **[Roteiro do editor (skill)](skill/editor-de-reels/SKILL.md)**: guia o Claude Code nos 6 trabalhos da edição e manda parar em cada um até você dizer sim.
+- **[Corte do bruto](kit/corte.py)**: detecta pausas e falas repetidas, propõe o corte para você aprovar e confere o resultado.
+- **[Régua do ritmo](kit/ritmo.py)**: confere no plano do vídeo se há gráfico demais, rosto coberto demais ou gráfico sem um porquê.
+- **[Régua do look](kit/look.py)**: lê o código dos gráficos e reprova cor sem nome no seu estilo, letra pequena e fonte de fora.
+- **[Som e volume final](kit/som.py)**: cria 8 efeitos sonoros, mistura com a voz e a sua música, ajusta o volume final e mede o resultado.
+- **[Revisão e conserto](kit/revisao.py)**: monta folhas de quadros, acusa tela parada ou preta e cola um trecho refeito de menos de 10 s.
+- **[Regras e portão](kit/regras.py)**: guarda as suas notas como regras reescritas e só registra uma etapa se as anteriores têm o seu sim.
+- **[Modelo do seu look](modelos/estilo.md)**: traz um exemplo de cores, letras e tamanho mínimo para você trocar pelos seus.
+
+**O que vem junto**
+
+- **[Exemplo antes e depois](exemplo/)**: mostra planos de ritmo e gráficos em duas versões: a que a régua reprova e a que ela aprova.
+- **[Provas da demonstração](exemplo/prova/)**: reúne a proposta de corte, as medições de corte e som e as folhas de quadros de antes e depois.
+- **[Playbook](PLAYBOOK.md)**: ensina a construir o kit do zero, passo a passo, com pedidos prontos para a IA.
+- **[Testes](tests/test_kit.py)**: conferem, com vídeo e som criados na hora, se as peças do kit funcionam no seu computador.
+
 ---
 
 ## Instalação técnica

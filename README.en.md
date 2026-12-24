@@ -48,6 +48,28 @@ A real clip of Nei's avatar, **deliberately altered** with a repeated take and a
 
 See the test evidence in [`exemplo/prova/`](exemplo/prova/) and lightweight videos in [`guia/assets/`](guia/assets/).
 
+## What’s in the kit
+
+This kit helps you edit the reels you record talking to the camera with AI, with checks at every step and your approval required to move forward. Here’s what you get:
+
+**The main pieces**
+
+- **[Editor workflow (skill) (in Portuguese)](skill/editor-de-reels/SKILL.md)**: guides Claude Code through all 6 editing tasks and tells it to wait for your approval at each step.
+- **[Raw footage cut](kit/corte.py)**: finds pauses and repeated lines, proposes cuts for you to approve, and checks the result.
+- **[Pacing scorecard](kit/ritmo.py)**: checks the pacing plan for too many graphics, too much time with your face covered, or graphics that serve no clear purpose.
+- **[Look scorecard](kit/look.py)**: checks the graphics code and flags colors outside your palette, text that is too small, and fonts outside your style rules.
+- **[Sound and final volume](kit/som.py)**: creates 8 sound effects, mixes them with your voice and music, adjusts the final volume, and measures the result.
+- **[Review and repair](kit/revisao.py)**: creates frame sheets, flags frozen or black frames, and splices in a revised clip under 10 seconds long.
+- **[Your rules and approvals](kit/regras.py)**: turns your feedback into updated rules and records each step only after you’ve approved the previous ones.
+- **[Style template (in Portuguese)](modelos/estilo.md)**: gives you sample colors, fonts, and a minimum text size to replace with your own choices.
+
+**What’s included**
+
+- **[Before-and-after example](exemplo/)**: shows the pacing plan and graphics in two versions, one that fails the scorecard and one that passes.
+- **[Demo results](exemplo/prova/)**: includes the proposed cuts, the cut and audio measurements, and the before-and-after frame sheets.
+- **[Playbook (in Portuguese)](PLAYBOOK.md)**: walks you through building the kit from scratch with ready-to-use AI prompts.
+- **[Tests](tests/test_kit.py)**: use video and audio generated on the spot to check that the kit’s pieces work on your computer.
+
 ---
 
 ## Technical installation

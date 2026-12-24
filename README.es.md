@@ -48,6 +48,28 @@ Un fragmento real del avatar de Nei, **alterado a propósito** (con una toma rep
 
 Pruebas en [`exemplo/prova/`](exemplo/prova/) y vídeos ligeros en [`guia/assets/`](guia/assets/).
 
+## Qué incluye el kit
+
+Este kit te ayuda a editar con IA los reels que grabas hablando a la cámara. Cada etapa se revisa y requiere tu visto bueno. Para eso, recibes lo siguiente:
+
+**Las piezas principales**
+
+- **[Guía de trabajo del editor (skill) (en portugués)](skill/editor-de-reels/SKILL.md)**: guía a Claude Code en las 6 tareas de edición y le indica que se detenga en cada etapa hasta que le des el visto bueno.
+- **[Corte de la grabación original](kit/corte.py)**: detecta pausas y frases repetidas, te propone un corte para que lo apruebes y verifica el resultado.
+- **[Medidor de ritmo](kit/ritmo.py)**: revisa el plan del video para ver si hay demasiados gráficos, si te tapan la cara durante demasiado tiempo o si algún gráfico aparece sin un motivo claro.
+- **[Medidor de estilo visual](kit/look.py)**: revisa el código de los gráficos y los reprueba si usan colores sin nombre en tu estilo visual, texto demasiado pequeño o fuentes ajenas a tu estilo.
+- **[Sonido y volumen final](kit/som.py)**: crea 8 efectos sonoros, los mezcla con tu voz y tu música, ajusta el volumen final y mide el resultado.
+- **[Revisión y corrección](kit/revisao.py)**: crea hojas de fotogramas, avisa si la imagen se congela o se pone negra e inserta un tramo corregido de menos de 10 segundos.
+- **[Tus reglas y el visto bueno](kit/regras.py)**: convierte tus comentarios en reglas actualizadas y solo registra una etapa si ya diste el visto bueno a las anteriores.
+- **[Plantilla de estilo visual (en portugués)](modelos/estilo.md)**: incluye ejemplos de colores, fuentes y tamaño mínimo de texto para que los reemplaces por los tuyos.
+
+**Qué más incluye**
+
+- **[Ejemplo de antes y después](exemplo/)**: muestra el mapa de ritmo y los gráficos en dos versiones, la que el medidor reprueba y la que aprueba.
+- **[Resultados de la demostración](exemplo/prova/)**: reúne la propuesta de corte, las mediciones del corte y del sonido, y las hojas de fotogramas del antes y el después.
+- **[Playbook (en portugués)](PLAYBOOK.md)**: te enseña a construir el kit desde cero, paso a paso, con instrucciones listas para darle a la IA.
+- **[Pruebas](tests/test_kit.py)**: verifican que las piezas del kit funcionen en tu computadora con video y sonido creados al momento.
+
 ---
 
 ## Instalación técnica
