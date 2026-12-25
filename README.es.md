@@ -6,6 +6,8 @@
 
 📖 Guía de uso: **https://inematds.github.io/editor-de-reels/guia/es/** · 🛠️ [Construir desde cero (PLAYBOOK) (en portugués)](PLAYBOOK.md)
 
+🎬 Vídeo (en portugués): **https://www.youtube.com/watch?v=83xxbCGDOyY**
+
 ## Qué es
 
 Un kit gratuito para editar reels grabados hablando a cámara con Claude Code (u otro agente que ejecute

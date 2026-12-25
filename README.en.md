@@ -6,6 +6,8 @@
 
 📖 User guide **https://inematds.github.io/editor-de-reels/guia/en/** · 🛠️ [Build from scratch (PLAYBOOK) (in Portuguese)](PLAYBOOK.md)
 
+🎬 Video (in Portuguese): **https://www.youtube.com/watch?v=83xxbCGDOyY**
+
 ## What it is
 
 A free kit for editing talking-head reels with Claude Code (or another agent that can run
