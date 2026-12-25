@@ -732,6 +732,28 @@
 
 
 
+<section id="custos"><style>#custos .cu-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-top:24px}#custos .cu-c{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;min-width:0}#custos .cu-c h3{margin:0 0 8px;font-size:1.05rem}#custos .cu-c p{margin:0;color:var(--mut)}#custos .cu-t{margin-top:24px;border:1px solid var(--line);border-radius:14px;overflow:hidden}#custos table{width:100%;min-width:0;border-collapse:collapse;margin:0}#custos th,#custos td{text-align:left;vertical-align:top;padding:12px 14px;border:0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}#custos tr:last-child td{border-bottom:0}#custos td:nth-child(n+3){color:var(--mut)}#custos .cu-n{margin-top:16px;color:var(--mut)}@media(max-width:640px){#custos tr:first-child{display:none}#custos tr{display:block;padding:12px 14px;border-bottom:1px solid var(--line)}#custos tr:last-child{border-bottom:0}#custos td{display:block;padding:2px 0;border:0}#custos td:first-child{font-weight:700}#custos td:nth-child(n+3)::before{content:attr(data-l) ': ';font-weight:600}}#custos code{display:inline-block;max-width:100%;overflow-wrap:anywhere}</style><div class="wrap">
+<p class="kicker">Cuánto cuesta</p>
+<h2>Qué es gratis y qué gasta IA</h2>
+<p class="sub">La guía y el kit son gratuitos, y los programas que usa también. Lo que pagas es el plan de Claude, para usar Claude Code como editor: consulta el precio en el sitio oficial. El kit no llama a ninguna API de pago, así que no cobra por video, pero cada edición consume el límite de tu plan.</p>
+<div class="cu-g">
+<div class="cu-c"><h3>🧠 IA</h3><p>Claude lee la transcripción, propone el mapa de gráficos, crea y anima los gráficos, revisa las hojas de fotogramas y corrige. Esto consume el límite de tu plan.</p></div>
+<div class="cu-c"><h3>⚙️ Programa, sin IA</h3><p>Whisper transcribe, FFmpeg corta y mezcla, los medidores miden y HyperFrames genera los gráficos en video. Todo en tu computadora, sin gastar la IA del plan.</p></div>
+</div>
+<div class="cu-t"><table>
+<tr><th>Etapa</th><th>Quién lo hace</th><th>Qué gasta</th><th>Dónde se cambia el modelo</th></tr>
+<tr><td data-l="Etapa">Transcribir la voz, palabra por palabra</td><td data-l="Quién lo hace">⚙️ Whisper, en tu computadora</td><td data-l="Qué gasta">nada</td><td data-l="Dónde se cambia el modelo">opción <code>--model</code> del comando <code>whisper</code></td></tr>
+<tr><td data-l="Etapa">Proponer, aplicar y revisar el corte</td><td data-l="Quién lo hace">⚙️ programa del kit, con FFmpeg</td><td data-l="Qué gasta">nada</td><td data-l="Dónde se cambia el modelo">no usa modelo</td></tr>
+<tr><td data-l="Etapa">Elegir qué frase lleva gráfico y por qué</td><td data-l="Quién lo hace">🧠 Claude Code</td><td data-l="Qué gasta">límite de tu plan</td><td data-l="Dónde se cambia el modelo">el modelo de la sesión abierta</td></tr>
+<tr><td data-l="Etapa">Medir el ritmo y el estilo</td><td data-l="Quién lo hace">⚙️ medidores del kit</td><td data-l="Qué gasta">nada</td><td data-l="Dónde se cambia el modelo">no usa modelo</td></tr>
+<tr><td data-l="Etapa">Crear y animar los gráficos con HyperFrames</td><td data-l="Quién lo hace">🧠 Claude Code</td><td data-l="Qué gasta">límite de tu plan</td><td data-l="Dónde se cambia el modelo">el modelo de la sesión abierta</td></tr>
+<tr><td data-l="Etapa">Crear los efectos, mezclar y ajustar el volumen</td><td data-l="Quién lo hace">⚙️ programa del kit, con FFmpeg</td><td data-l="Qué gasta">nada</td><td data-l="Dónde se cambia el modelo">no usa modelo</td></tr>
+<tr><td data-l="Etapa">Revisar las hojas de fotogramas y volver a verificar en otra sesión</td><td data-l="Quién lo hace">🧠 Claude Code</td><td data-l="Qué gasta">límite de tu plan</td><td data-l="Dónde se cambia el modelo">el modelo de la sesión abierta</td></tr>
+<tr><td data-l="Etapa">Decir que sí en cada etapa, escuchar el audio y publicar</td><td data-l="Quién lo hace">🙋 tú</td><td data-l="Qué gasta">nada</td><td data-l="Dónde se cambia el modelo">no usa modelo</td></tr>
+</table></div>
+<p class="cu-n">Lo que más pesa en el límite del plan es rehacer gráficos y revisar muchas hojas de fotogramas; si usas otro agente en lugar de Claude Code, aplica el precio de ese agente.</p>
+</div></section>
+
 <section id="precisa"><div class="wrap">
 <p class="kicker">Antes de instalar</p>
 <h2>Qué necesitas y qué no promete el kit</h2>

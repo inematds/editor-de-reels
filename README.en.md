@@ -48,6 +48,13 @@ A real clip of Nei's avatar, **deliberately altered** with a repeated take and a
 
 See the test evidence in [`exemplo/prova/`](exemplo/prova/) and lightweight videos in [`guia/assets/`](guia/assets/).
 
+## How much it costs
+
+The guide and the kit are free, and so are the programs it uses. What you pay for is the Claude plan, to use Claude Code as your editor: check the price on the official website. The kit doesn't call any paid API, so it doesn't charge per video, but each edit uses up part of your plan's usage limit.
+
+- **🧠 AI:** Claude reads the transcript, proposes the graphics map, creates and animates the graphics, reviews the frame sheets, and fixes what's wrong. This uses up your plan's usage limit.
+- **⚙️ Software, no AI:** Whisper transcribes, FFmpeg cuts and mixes, the scorecards measure, and HyperFrames turns the graphics into video. It all runs on your computer, without using any of your plan's AI.
+
 ## What’s in the kit
 
 This kit helps you edit the reels you record talking to the camera with AI, with checks at every step and your approval required to move forward. Here’s what you get:

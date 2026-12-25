@@ -48,6 +48,13 @@ Um trecho real do avatar do Nei, **sujado de propósito** (uma tomada repetida e
 
 Provas em [`exemplo/prova/`](exemplo/prova/) e vídeos leves em [`guia/assets/`](guia/assets/).
 
+## Quanto custa
+
+O guia e o kit são gratuitos, e os programas que ele usa também. O que você paga é o plano do Claude, para usar o Claude Code como editor: confira o preço no site oficial. O kit não chama nenhuma API paga, então não cobra por vídeo, mas cada edição gasta o limite do seu plano.
+
+- **🧠 IA:** O Claude lê a transcrição, propõe o mapa de gráficos, cria e anima as artes, olha as folhas de quadros e conserta. Isso gasta o limite do seu plano.
+- **⚙️ Programa, sem IA:** O Whisper transcreve, o FFmpeg corta e mixa, as réguas medem e o HyperFrames gera os gráficos em vídeo. Tudo no seu computador, sem gastar IA do plano.
+
 ## O que vem no kit
 
 Este kit serve para editar com a IA os reels que você grava falando para a câmera, com cada etapa conferida e nada aprovado sem o seu sim. Para isso, você recebe:
